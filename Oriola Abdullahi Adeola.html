@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COS 104 ASSIGNMENT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #00008B, #000000);
+            color: white;
+        }
+
+        .assignment-header {
+            margin-top: 30px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .assignment-header h1 {
+            margin: 5px 0;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .assignment-header h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .calculator-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            flex: 1;
+            width: 100%;
+            padding: 30px 20px;
+        }
+
+        .calculator {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            width: 480px;
+            text-align: center;
+        }
+
+        .calculator input {
+            width: 90%;
+            height: 45px;
+            font-size: 20px;
+            text-align: right;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background-color: rgba(240, 240, 240, 0.9);
+            color: #111;
+            box-shadow: inset 0 0 5px #000;
+        }
+
+        .calculator .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .calculator button {
+            height: 50px;
+            font-size: 18px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(to bottom, #3b3b3b, #2a2a2a);
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .calculator button:hover {
+            background: #4c4c4c;
+        }
+
+        .calculator button:active {
+            transform: scale(0.95);
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.7);
+        }
+
+        .calculator button.clear {
+            background: linear-gradient(to bottom, #e53935, #c62828);
+            color: white;
+        }
+
+        .calculator button.equal {
+            background: linear-gradient(to bottom, #007bff, #0056b3);
+            color: white;
+        }
+
+        .calculator button.backspace {
+            background: linear-gradient(to bottom, #f9a825, #f57f17);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .calculator {
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .calculator input {
+                font-size: 16px;
+            }
+
+            .calculator button {
+                font-size: 16px;
+                height: 45px;
+            }
+        }
+
+        .calculator .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        button.wide {
+            grid-column: span 2;
+        }
+
+        .calculator .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        button.wide {
+            grid-column: span 2;
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 10px 0;
+            background-color: #00008B;
+            color: white;
+            font-size: 16px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Assignment Heading -->
+    <div class="assignment-header">
+        <h1>COS 104 ASSIGNMENT</h1>
+        <h2>240817014 &nbsp; • &nbsp; Oriola Abdullahi Adeola &nbsp; • &nbsp; Data Science</h2>
+    </div>
+
+    <!-- Calculator -->
+    <div class="calculator-container">
+        <div class="calculator">
+            <input id="display" type="text" disabled />
+            <div class="grid">
+                <!-- Row 1 -->
+                <button onclick="appendToDisplay('7')">7</button>
+                <button onclick="appendToDisplay('8')">8</button>
+                <button onclick="appendToDisplay('9')">9</button>
+                <button class="clear wide" onclick="clearDisplay()">C</button>
+
+                <!-- Row 2 -->
+                <button onclick="appendToDisplay('4')">4</button>
+                <button onclick="appendToDisplay('5')">5</button>
+                <button onclick="appendToDisplay('6')">6</button>
+                <button class="backspace wide" onclick="backspace()">⌫</button>
+
+
+                <!-- Row 3 -->
+                <button onclick="appendToDisplay('1')">1</button>
+                <button onclick="appendToDisplay('2')">2</button>
+                <button onclick="appendToDisplay('3')">3</button>
+                <button onclick="appendToDisplay('-')">−</button>
+                <button onclick="appendToDisplay('+')">+</button>
+
+                <!-- Row 4 -->
+                <button onclick="appendToDisplay('.')">.</button>
+                <button onclick="appendToDisplay('0')">0</button>
+                <button onclick="appendToDisplay('%')">%</button>
+                <button onclick="appendToDisplay('/')">÷</button>
+                <button onclick="appendToDisplay('*')">×</button>
+
+
+                <!-- Row 5 -->
+                <button onclick="appendToDisplay('^')">^</button>
+                <button onclick="appendToDisplay('(')">(</button>
+                <button onclick="appendToDisplay(')')">)</button>
+                <button class="equal wide" onclick="calculateResult()">=</button>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>ASTRONOMOX&#8482;</p>
+    </footer>
+
+    <script>
+        function appendToDisplay(val) {
+            document.getElementById('display').value += val;
+        }
+
+        function clearDisplay() {
+            document.getElementById('display').value = '';
+        }
+
+        function backspace() {
+            let current = document.getElementById('display').value;
+            document.getElementById('display').value = current.slice(0, -1);
+        }
+
+        function calculateResult() {
+            try {
+                const result = eval(document.getElementById('display').value);
+                document.getElementById('display').value = result;
+            } catch {
+                document.getElementById('display').value = 'Error';
+            }
+        }
+        function calculateResult() {
+            try {
+                let expression = document.getElementById('display').value;
+                expression = expression.replace(/\^/g, '**'); // Convert ^ to **
+                let result = eval(expression);
+                document.getElementById('display').value = result;
+            } catch {
+                document.getElementById('display').value = 'Error';
+            }
+        }
+
+        document.addEventListener('keydown', function (event) {
+            const key = event.key;
+            const allowed = '0123456789.+-*/()';
+
+            if (allowed.includes(key)) {
+                appendToDisplay(key);
+            } else if (key === 'Enter') {
+                calculateResult();
+            } else if (key === 'Backspace') {
+                backspace();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
